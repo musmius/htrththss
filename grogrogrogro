@@ -1,0 +1,70 @@
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "ZONGLI HUB",
+    LoadingTitle = "ZONGLI HUB",
+    LoadingSubtitle = "By ZONGLI BROTHERS",
+    ConfigurationSaving = {
+        Enabled = false
+    },
+    Discord = {
+        Enabled = false,
+    },
+    KeySystem = true,
+    KeySettings = {
+        Title = "ZONGLI HUB",
+        Subtitle = "KEY SYSTEM",
+        Note = "Join our Discord server to get the key! https://discord.gg/hHd6vtKM",
+        FileName = "ZongliKey",
+        SaveKey = false,
+        GrabKeyFromSite = false,
+        Key = {"2935mena", "31"},
+        Actions = {
+            {
+                Text = '🔗 DISCORD',
+                OnPress = function()
+                    local discordLink = "https://discord.gg/hHd6vtKM"
+                    
+                    -- Copy link to clipboard
+                    setclipboard(discordLink)
+                    
+                    -- Roblox notification
+                    game:GetService("StarterGui"):SetCore("SendNotification", {
+                        Title = "ZONGLI HUB",
+                        Text = "Discord link copied to clipboard!",
+                        Duration = 5,
+                        Icon = "rbxassetid://4483345998"
+                    })
+                    
+                    -- Rayfield notification
+                    Rayfield:Notify({
+                        Title = "✅ SUCCESS",
+                        Content = "Link copied:\n" .. discordLink,
+                        Duration = 6,
+                        Image = 4483345998
+                    })
+                end,
+                RequiredKey = false
+            }
+        }
+    }
+})
+
+-- Make window draggable
+Rayfield:SetWindowDraggable(true)
+
+-- When key is verified
+if Window then
+    Rayfield:Notify({
+        Title = "✅ WELCOME",
+        Content = "Key verified! You can now use the script.",
+        Duration = 5,
+        Image = 4483362458,
+    })
+    
+    -- Only key system, no script GUI
+    print("Key verified successfully. Script can be loaded now.")
+    
+    -- You can add your script loading code here:
+    -- loadstring(game:HttpGet("YOUR_SCRIPT_URL"))()
+end
